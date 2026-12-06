@@ -1,0 +1,12 @@
+name: Unzip and Build
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+      - name: Extract ZIP
+        run: |
+          unzip ChessAssistant_With_Folder.zip -d extracted_folder/
+          ls -R extracted_folder/
