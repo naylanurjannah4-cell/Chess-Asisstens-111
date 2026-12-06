@@ -1,4 +1,4 @@
-name: Unzip and Build
+name: Build APK
 on: [push]
 jobs:
   build:
@@ -6,7 +6,20 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
+      - name: Set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          distribution: 'temurin'
+          java-version: '17'
       - name: Extract ZIP
+        run: unzip -q ChessAssistant_With_Folder.zip -d extracted
+      - name: Build APK with Gradle
         run: |
-          unzip ChessAssistant_With_Folder.zip -d extracted_folder/
-          ls -R extracted_folder/
+          cd extracted/ChessAssistant* || cd extracted/*
+          chmod +x gradlew
+          ./gradlew assembleDebug
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: app-debug
+          path: extracted/**/build/outputs/apk/debug/*.apk
